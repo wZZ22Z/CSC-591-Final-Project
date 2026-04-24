@@ -1,0 +1,14 @@
+model: qwen3_8b
+dtype: bfloat16
+device: cuda
+trust_remote_code: true
+seed: 42
+max_length: 768
+save_abs_tokens: 200
+selected_layers: [0, 8, 16, 24, 31]
+selected_heads: [0, 3]
+prompt_source: ruler_qa_hotpot
+ruler_num_samples: 4
+ruler_tokens_to_generate: 32
+tokenizer_kwargs:
+  use_fast: true

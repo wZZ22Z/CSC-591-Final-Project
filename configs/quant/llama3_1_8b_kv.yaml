@@ -1,0 +1,159 @@
+model: llama3_1_8b
+dtype: bfloat16
+device: cuda
+trust_remote_code: false
+seed: 42
+batch_size: 1
+scale_bits: 16
+include_scale_overhead: true
+context_lengths: [4096]
+eval_horizon: 128
+eval_text_source: ruler_qa_hotpot
+eval_num_samples: 4
+ruler_tokens_to_generate: 32
+
+quant_settings:
+  - name: baseline
+    k_bits: 16
+    v_bits: 16
+  - name: K2_V2_Kpc_Vpt
+    k_bits: 2
+    v_bits: 2
+    k_granularity: per_channel
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K2_V2_Kpc_Vpc
+    k_bits: 2
+    v_bits: 2
+    k_granularity: per_channel
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K2_V2_Kpt_Vpc
+    k_bits: 2
+    v_bits: 2
+    k_granularity: per_token
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K2_V2_Kpt_Vpt
+    k_bits: 2
+    v_bits: 2
+    k_granularity: per_token
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K4_V2_Kpc_Vpt
+    k_bits: 4
+    v_bits: 2
+    k_granularity: per_channel
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K4_V2_Kpc_Vpc
+    k_bits: 4
+    v_bits: 2
+    k_granularity: per_channel
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K4_V2_Kpt_Vpc
+    k_bits: 4
+    v_bits: 2
+    k_granularity: per_token
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K4_V2_Kpt_Vpt
+    k_bits: 4
+    v_bits: 2
+    k_granularity: per_token
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K2_V4_Kpc_Vpt
+    k_bits: 2
+    v_bits: 4
+    k_granularity: per_channel
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K2_V4_Kpc_Vpc
+    k_bits: 2
+    v_bits: 4
+    k_granularity: per_channel
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K2_V4_Kpt_Vpc
+    k_bits: 2
+    v_bits: 4
+    k_granularity: per_token
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K2_V4_Kpt_Vpt
+    k_bits: 2
+    v_bits: 4
+    k_granularity: per_token
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K4_V4_Kpc_Vpt
+    k_bits: 4
+    v_bits: 4
+    k_granularity: per_channel
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K4_V4_Kpc_Vpc
+    k_bits: 4
+    v_bits: 4
+    k_granularity: per_channel
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K4_V4_Kpt_Vpc
+    k_bits: 4
+    v_bits: 4
+    k_granularity: per_token
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+  - name: K4_V4_Kpt_Vpt
+    k_bits: 4
+    v_bits: 4
+    k_granularity: per_token
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 16.0
+    quant_mode: symmetric
+
+lm_eval:
+  enabled: true
+  tasks: [ruler_qa_hotpot]
+  num_fewshot: 0
+  limit: 25
+  ruler_num_samples: 25
+  ruler_http_timeout_sec: 60
+  batch_size: 1
+  apply_chat_template: false
+  log_samples: false
+  metadata:
+    max_seq_lengths: [4096]
