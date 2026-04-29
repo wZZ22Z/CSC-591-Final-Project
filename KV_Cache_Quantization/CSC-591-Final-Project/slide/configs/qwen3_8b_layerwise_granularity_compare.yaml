@@ -1,0 +1,87 @@
+model: qwen3_8b
+dtype: bfloat16
+device: cuda
+trust_remote_code: true
+seed: 42
+batch_size: 1
+scale_bits: 16
+include_scale_overhead: true
+context_lengths: [4096]
+eval_horizon: 128
+eval_text_source: ruler_qa_hotpot
+eval_num_samples: 4
+ruler_tokens_to_generate: 32
+
+quant_settings:
+  - name: baseline
+    k_bits: 16
+    v_bits: 16
+
+  - name: layerwise_lowK2V2_highK4V4_Kpc_Vpt
+    k_bits: 2
+    v_bits: 2
+    k_granularity: per_channel
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 0.0
+    quant_mode: asymmetric_minmax
+    kv_quant_config: quick/qwen3_8b_layerwise_granularity_Kpc_Vpt.json
+    kv_group_size: 32
+    kv_residual_length: 128
+    keep_recent_kv_fp16: true
+    quantize_old_tokens_only: true
+
+  - name: layerwise_lowK2V2_highK4V4_Kpc_Vpc
+    k_bits: 2
+    v_bits: 2
+    k_granularity: per_channel
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 0.0
+    quant_mode: asymmetric_minmax
+    kv_quant_config: quick/qwen3_8b_layerwise_granularity_Kpc_Vpc.json
+    kv_group_size: 32
+    kv_residual_length: 128
+    keep_recent_kv_fp16: true
+    quantize_old_tokens_only: true
+
+  - name: layerwise_lowK2V2_highK4V4_Kpt_Vpc
+    k_bits: 2
+    v_bits: 2
+    k_granularity: per_token
+    v_granularity: per_channel
+    clip_percentile: null
+    outlier_guard_factor: 0.0
+    quant_mode: asymmetric_minmax
+    kv_quant_config: quick/qwen3_8b_layerwise_granularity_Kpt_Vpc.json
+    kv_group_size: 32
+    kv_residual_length: 128
+    keep_recent_kv_fp16: true
+    quantize_old_tokens_only: true
+
+  - name: layerwise_lowK2V2_highK4V4_Kpt_Vpt
+    k_bits: 2
+    v_bits: 2
+    k_granularity: per_token
+    v_granularity: per_token
+    clip_percentile: null
+    outlier_guard_factor: 0.0
+    quant_mode: asymmetric_minmax
+    kv_quant_config: quick/qwen3_8b_layerwise_granularity_Kpt_Vpt.json
+    kv_group_size: 32
+    kv_residual_length: 128
+    keep_recent_kv_fp16: true
+    quantize_old_tokens_only: true
+
+lm_eval:
+  enabled: true
+  tasks: [ruler_qa_hotpot]
+  num_fewshot: 0
+  limit: 25
+  ruler_num_samples: 25
+  ruler_http_timeout_sec: 60
+  batch_size: 1
+  apply_chat_template: false
+  log_samples: false
+  metadata:
+    max_seq_lengths: [4096]

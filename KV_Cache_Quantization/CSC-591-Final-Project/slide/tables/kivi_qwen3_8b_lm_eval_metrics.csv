@@ -1,0 +1,6 @@
+model,config,task,metric,value,k_bits,v_bits,k_granularity,v_granularity,quant_config_mode,kv_payload_ratio_fp16,kv_residual_length,kv_group_size,keep_recent_kv_fp16,quantize_old_tokens_only
+qwen3_8b,baseline,ruler_qa_hotpot,"4096,none",0.56,16,16,none,none,baseline,1.0,0,,False,False
+qwen3_8b,KIVI_K2_V2_Kpc_Vpt_R128_G32,ruler_qa_hotpot,"4096,none",0.64,2.0,2.0,per_channel,per_token,global,0.125,128,32,True,True
+qwen3_8b,KIVI_K4_V2_Kpc_Vpt_R128_G32,ruler_qa_hotpot,"4096,none",0.6,4.0,2.0,per_channel,per_token,global,0.1875,128,32,True,True
+qwen3_8b,KIVI_K2_V4_Kpc_Vpt_R128_G32,ruler_qa_hotpot,"4096,none",0.48,2.0,4.0,per_channel,per_token,global,0.1875,128,32,True,True
+qwen3_8b,KIVI_K4_V4_Kpc_Vpt_R128_G32,ruler_qa_hotpot,"4096,none",0.56,4.0,4.0,per_channel,per_token,global,0.25,128,32,True,True

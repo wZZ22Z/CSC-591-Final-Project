@@ -1,0 +1,3 @@
+model,config,context_len,avg_nll,perplexity,tokens_evaluated,eval_horizon,k_bits,v_bits,k_granularity,v_granularity,quant_config_mode,kv_payload_ratio_fp16,kv_residual_length,kv_group_size,keep_recent_kv_fp16,quantize_old_tokens_only
+qwen3_8b,baseline,4096,3.8603320717811584e-07,1.0000003860332818,512,128,16,16,none,none,baseline,1.0,0,,False,False
+qwen3_8b,headwise_lowK2V2_highK4V2_Kpc_Vpt,4096,9.654322639107704e-06,1.0000096543692423,512,128,2.5,2.0,mixed,mixed,advanced,0.140625,128,32,True,True
